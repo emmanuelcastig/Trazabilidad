@@ -1,0 +1,25 @@
+server:
+  port: 9003
+spring:
+  application:
+    name: "Trazabilidad"
+  devtools:
+    add-properties: false
+  data:
+    mongodb:
+      uri: "mongodb://localhost:27017/trazabilidadDb"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:9003"
+
+jwt:
+  secret: "fa9e14cbf255996c837711a02c590f242d4626481019d5ed94a432922523e4a5"
+  expiration: 3600000
