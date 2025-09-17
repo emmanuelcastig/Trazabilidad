@@ -20,6 +20,8 @@ public class SecurityConfig {
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
                         .requestMatchers("/api/v1/trazabilidad/registrar").hasAnyRole("EMPLEADO", "CLIENTE")
                         .requestMatchers("/api/v1/trazabilidad/historial").hasRole("CLIENTE")
+                        .requestMatchers("/api/v1/trazabilidad/tiempo").hasRole("PROPIETARIO")
+                        .requestMatchers("/api/v1/trazabilidad/ranking").hasRole("PROPIETARIO")
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(new CustomAuthenticationEntryPoint()))

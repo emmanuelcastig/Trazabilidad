@@ -8,4 +8,6 @@ import java.util.List;
 
 public interface MongoDBRepository extends MongoRepository<LogPedidoEntity, String> , QueryByExampleExecutor<LogPedidoEntity> {
     List<LogPedidoEntity> findByIdPedidoAndIdCliente(Long idPedido, Long idCliente);
+
+    List<LogPedidoEntity> findByIdPedido(Long idPedido);
 }

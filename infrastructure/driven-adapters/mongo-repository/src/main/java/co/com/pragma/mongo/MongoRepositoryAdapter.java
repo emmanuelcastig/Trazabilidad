@@ -28,4 +28,14 @@ public class MongoRepositoryAdapter extends AdapterOperations<LogPedido, LogPedi
     public List<LogPedido> consultarHistorial(Long idPedido, Long idCliente) {
         return repository.findByIdPedidoAndIdCliente(idPedido,idCliente).stream().map(this::toEntity).toList();
     }
+
+    @Override
+    public List<LogPedido> consultarTodos() {
+        return repository.findAll().stream().map(this::toEntity).toList();
+    }
+
+    @Override
+    public List<LogPedido> consultarPorIdPedido(Long id) {
+        return repository.findByIdPedido(id).stream().map(this::toEntity).toList();
+    }
 }
